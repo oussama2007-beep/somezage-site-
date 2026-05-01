@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SOMEZAGE - Construction & Espaces Verts | Marrakech</title>
+    <meta name="description" content="SOMEZAGE - Entreprise spécialisée dans la construction et les espaces verts à Marrakech. Plus de 10 ans d'expérience, projets innovants et aménagements paysagers.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d2d2d;
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        /* Navigation fixe et responsive */
+        header {
+            background: #0a2b5e;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: #3498db;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: white;
+            font-size: 0.7rem;
+            display: block;
+            letter-spacing: 0.3px;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s, transform 0.2s;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            text-align: center;
+            padding: 9rem 1.5rem 5rem;
+            margin-top: 72px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            animation: fadeInUp 1.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Section générale */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #0a2b5e;
+            position: relative;
+        }
+
+        .section h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #3498db;
+            margin: 0.8rem auto 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #5a6e7c;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* Domaines Grid */
+        .domaines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .categorie {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .categorie:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .categorie-header {
+            background: linear-gradient(135deg, #0a2b5e, #1e4d8f);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .categorie-header h3 {
+            font-size: 1.6rem;
+        }
+
+        .categorie-header .icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .categorie-content {
+            padding: 1.8rem;
+            flex: 1;
+        }
+
+        .categorie-content ul {
+            list-style: none;
+        }
+
+        .categorie-content li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #edf2f7;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.98rem;
+        }
+
+        .categorie-content li:before {
+            content: "✓";
+            color: #3498db;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Projets Grid */
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .projet-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .projet-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .projet-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-color: #cbd5e1;
+            transition: transform 0.3s;
+        }
+
+        .projet-info {
+            padding: 1.5rem;
+        }
+
+        .projet-info h3 {
+            color: #0a2b5e;
+            margin-bottom: 0.4rem;
+            font-size: 1.3rem;
+        }
+
+        .projet-info .lieu {
+            color: #3498db;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .projet-info p {
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        /* Chiffres clés */
+        .chiffres {
+            background: linear-gradient(135deg, #071e3d, #0a2b5e);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .chiffres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .chiffre {
+            text-align: center;
+            padding: 0.5rem;
+        }
+
+        .chiffre-number {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Section expérience (photos) */
+        .experience-section {
+            background: #f0f4fa;
+            padding: 4rem 0;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .exp-photo {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .exp-photo:hover {
+            transform: translateY(-4px);
+        }
+
+        .exp-photo img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .exp-photo .caption {
+            padding: 1rem;
+            text-align: center;
+            background: white;
+            color: #0a2b5e;
+            font-weight: 500;
+        }
+
+        /* Contact & Map */
+        .contact-info {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 0.5rem;
+        }
+
+        .contact-icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 0.7rem;
+        }
+
+        .contact-item h4 {
+            color: #0a2b5e;
+            margin-bottom: 0.6rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p, .contact-item a {
+            color: #2d3748;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #071e3d;
+            color: #cbd5e6;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 780px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+                padding: 0.8rem 1rem;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1.2rem;
+                margin-top: 0.3rem;
+            }
+            .hero {
+                padding: 7rem 1rem 4rem;
+                margin-top: 100px;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .section {
+                padding: 3rem 0;
+            }
+            .section h2 {
+                font-size: 1.9rem;
+            }
+            .domaines-grid, .projets-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .chiffres-grid {
+                gap: 1.2rem;
+            }
+            .chiffre-number {
+                font-size: 2.2rem;
+            }
+            .contact-grid {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.9rem;
+                font-size: 0.85rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .badge {
+                font-size: 0.85rem;
+            }
+            .categorie-header h3 {
+                font-size: 1.3rem;
+            }
+            .projet-info h3 {
+                font-size: 1.2rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                SOMEZAGE
+                <span>CONSTRUCTION & ESPACES VERTS</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#domaines">Domaines</a></li>
+                <li><a href="#experience-visuelle">Réalisations</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="accueil" class="hero">
+        <h1>SOMEZAGE</h1>
+        <p>Bâtisseurs d'avenir & créateurs de nature à Marrakech</p>
+        <div class="badge">+10 ANS D'EXPÉRIENCE & 50+ PROJETS</div>
+    </section>
+
+    <section id="domaines" class="section">
+        <div class="container">
+            <h2>Nos Domaines d'Expertise</h2>
+            <div class="section-subtitle">Qualité, durabilité et innovation pour chaque métier</div>
+            <div class="domaines-grid">
+                <div class="categorie">
+                    <div class="categorie-header">
+                        <span class="icon">🏗️</span>
+                        <h3>Construction</h3>
+                    </div>
+                    <div class="categorie-content">
+                        <ul>
+                            <li>Bâtiments publics & privés</li>
+                            <li>Établissements scolaires (écoles, lycées)</li>
+                            <li>Constructions préfabriquées modernes</li>
+                            <li>Rénovation & réhabilitation complète</li>
+                            <li>Maçonnerie générale & gros œuvre</li>
+                            <li>Plâtrerie, peinture & finitions</li>
+                            <li>Carrelage, revêtements de sols</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="categorie">
+                    <div class="categorie-header">
+                        <span class="icon">🌳</span>
+                        <h3>Espaces Verts</h3>
+                    </div>
+                    <div class="categorie-content">
+                        <ul>
+                            <li>Aménagement paysager & design végétal</li>
+                            <li>Entretien complet d'espaces verts</li>
+                            <li>Taille & élagage professionnel</li>
+                            <li>Systèmes d'arrosage automatique</li>
+                            <li>Pose gazon naturel & synthétique</li>
+                            <li>Massifs floraux & plantes ornementales</li>
+                            <li>Équipement de fermes & zones agricoles</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="categorie">
+                    <div class="categorie-header">
+                        <span class="icon">🅿️</span>
+                        <h3>Aménagement</h3>
+                    </div>
+                    <div class="categorie-content">
+                        <ul>
+                            <li>Parkings & voiries haut de gamme</li>
+                            <li>Terrasses, patios & zones détente</li>
+                            <li>Clôtures, portails automatiques</li>
+                            <li>Éclairage extérieur LED</li>
+                            <li>Murs de soutènement & drainage</li>
+                            <li>Signalisation & mobilier urbain</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projets" class="section">
+        <div class="container">
+            <h2>Projets phares & réalisations</h2>
+            <div class="section-subtitle">L'excellence de la construction et des espaces verts au Maroc</div>
+            <div class="projets-grid">
+                <div class="projet-card">
+                    <div class="projet-img" style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&q=80');"></div>
+                    <div class="projet-info">
+                        <h3>Écoles préscolaires</h3>
+                        <div class="lieu">📍 Province de Chichaoua</div>
+                        <p>Construction de plusieurs écoles préscolaires modernes, intégrant des espaces sécurisés et des salles lumineuses.</p>
+                    </div>
+                </div>
+                <div class="projet-card">
+                    <div class="projet-img" style="background-image: url('https://images.unsplash.com/photo-1577416412292-8a56c2e1fbe2?w=600&q=80');"></div>
+                    <div class="projet-info">
+                        <h3>Parking Hôpital Mohammed VI</h3>
+                        <div class="lieu">📍 Marrakech</div>
+                        <p>Aménagement complet d'un parking avec enrobé, marquage au sol, éclairage LED et espaces verts périphériques.</p>
+                    </div>
+                </div>
+                <div class="projet-card">
+                    <div class="projet-img" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80');"></div>
+                    <div class="projet-info">
+                        <h3>Extension Lycée Enafzaouia</h3>
+                        <div class="lieu">📍 Ghmat</div>
+                        <p>Création de 4 nouvelles salles de classe, laboratoires & préau, renforçant la capacité d'accueil.</p>
+                    </div>
+                </div>
+                <div class="projet-card">
+                    <div class="projet-img" style="background-image: url('https://images.unsplash.com/photo-1545073306-8b69dbe0ba7f?w=600&q=80');"></div>
+                    <div class="projet-info">
+                        <h3>Bâtiments préfabriqués</h3>
+                        <div class="lieu">📍 Marrakech & périphérie</div>
+                        <p>Installation rapide de structures préfabriquées pour bureaux et établissements scolaires, normes antisismiques.</p>
+                    </div>
+                </div>
+                <div class="projet-card">
+                    <div class="projet-img" style="background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80');"></div>
+                    <div class="projet-info">
+                        <h3>Fermes multi-services</h3>
+                        <div class="lieu">📍 Zagora</div>
+                        <p>Équipement de fermes agricoles : irrigation goutte-à-goutte, aménagement paysager durable et serres.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chiffres">
+        <div class="container">
+            <div class="chiffres-grid">
+                <div class="chiffre"><div class="chiffre-number">50+</div><div>Projets livrés</div></div>
+                <div class="chiffre"><div class="chiffre-number">100%</div><div>Satisfaction client</div></div>
+                <div class="chiffre"><div class="chiffre-number">10+</div><div>Ans d'expérience</div></div>
+                <div class="chiffre"><div class="chiffre-number">25+</div><div>Partenaires experts</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Parlons de votre projet</h2>
+            <div class="section-subtitle">Une équipe réactive à Marrakech pour concrétiser vos idées</div>
+            <div class="contact-info">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <h4>Téléphone</h4>
+                        <p><a href="tel:+212671482907">06 71 48 29 07</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">✉️</span>
+                        <h4>Email</h4>
+                        <p><a href="mailto:somezage@gmail.com">somezage@gmail.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <h4>Adresse</h4>
+                        <p>N3 Lot El Huria, Tamanesourt, Marrakech, Maroc</p>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">🕒</span>
+                        <h4>Horaires</h4>
+                        <p>Lun - Sam : 8h - 18h<br>Dimanche : sur rendez-vous</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Tamanesourt+Marrakech&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 SOMEZAGE - Construction & Espaces Verts | Marrakech, Maroc</p>
+        <p style="margin-top: 0.6rem; font-size: 0.85rem;">Tél: 06 71 48 29 07 | Email: somezage@gmail.com | N3 Lot El Huria, Tamanesourt</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Smooth scroll pour ancres
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const hash = this.getAttribute('href');
+                    if (hash === "#" || hash === "") return;
+                    const targetElement = document.querySelector(hash);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const offset = 80; // hauteur du header fixe
+                        const elementPosition = targetElement.getBoundingClientRect().top + window.pageYOffset;
+                        window.scrollTo({
+                            top: elementPosition - offset,
+                            behavior: 'smooth'
+                        });
+                        // update url sans saut brutal
+                        history.pushState(null, null, hash);
+                    }
+                });
+            });
+
+            // Animation compteur chiffres avec intersection observer améliorée
+            const chiffresObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targets = document.querySelectorAll('.chiffre-number');
+                        targets.forEach(el => {
+                            if (el.getAttribute('data-counted') === 'true') return;
+                            const rawText = el.innerText;
+                            let finalValue = 0;
+                            let isPercent = false;
+                            if (rawText.includes('%')) {
+                                isPercent = true;
+                                finalValue = parseInt(rawText.replace('%', ''));
+                            } else if (rawText.includes('+')) {
+                                finalValue = parseInt(rawText.replace('+', ''));
+                            } else {
+                                finalValue = parseInt(rawText);
+                            }
+                            if (isNaN(finalValue)) finalValue = 50;
+                            el.setAttribute('data-counted', 'true');
+                            let current = 0;
+                            const step = Math.ceil(finalValue / 35);
+                            let interval = setInterval(() => {
+                                current += step;
+                                if (current >= finalValue) {
+                                    el.innerText = finalValue + (isPercent ? '%' : '+');
+                                    clearInterval(interval);
+                                } else {
+                                    el.innerText = current + (isPercent ? '%' : '');
+                                }
+                            }, 30);
+                        });
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            const chiffresSection = document.querySelector('.chiffres');
+            if (chiffresSection) chiffresObserver.observe(chiffresSection);
+
+            // Petite correction pour éviter les images cassées (toutes les images unsplash sont valides)
+            // Ajout d'un fallback pour les images de projet au cas où (mais liens fonctionnels)
+            const projetImgs = document.querySelectorAll('.projet-img');
+            projetImgs.forEach(imgDiv => {
+                const bgUrl = imgDiv.style.backgroundImage;
+                if (!bgUrl || bgUrl === 'url("")' || bgUrl === 'url()') {
+                    imgDiv.style.backgroundImage = "url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80')";
+                    imgDiv.style.backgroundSize = "cover";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
